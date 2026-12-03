@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="theme-color" content="#0a0d16">
+<title>Studio Zeneide Hilario · Alto Boqueirão, Curitiba (prévia)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/retrato.webp">
+<style>
+:root{
+  --noite:#0a0d16; --noite-2:#141927; --blush:#d3b3ae; --blush-claro:#ecdedb;
+  --papel:#f5f3f3; --tinta:#191a22; --folha:#18261d; --folha-texto:#cfe0cf;
+  --serif:"Libre Caslon Display","Bodoni 72",Didot,Georgia,serif;
+  --sans:Jost,Futura,"Century Gothic",system-ui,sans-serif;
+  --sai:cubic-bezier(.16,1,.3,1);
+  --pad:clamp(1.1rem,4.2vw,4rem);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--sans);font-weight:300;font-size:1.0625rem;line-height:1.65;background:var(--papel);color:var(--tinta);overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:.9;letter-spacing:-.025em;text-wrap:balance}
+
+/* barra */
+.barra{position:fixed;inset:0 0 auto;z-index:30;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:calc(env(safe-area-inset-top) + .95rem) var(--pad) .95rem;color:#fff;transition:background-color .35s ease,color .35s ease}
+.barra.solida{background:var(--noite)}
+.barra button,.barra .agendar{font:400 .95rem var(--sans);background:none;border:0;color:inherit;cursor:pointer;min-height:2.75rem;display:inline-flex;align-items:center;gap:.7rem}
+.barra button{justify-self:start}
+.barra .agendar{justify-self:end;border-bottom:1px solid currentColor;min-height:0;padding-bottom:.15rem}
+.tracos{width:1.6rem;height:.5rem;border-block:1px solid currentColor;transition:height .25s var(--sai)}
+.barra button:hover .tracos{height:.75rem}
+.marca{font-weight:300;font-size:clamp(.82rem,1.5vw,1.05rem);letter-spacing:.34em;text-transform:uppercase;white-space:nowrap;text-align:center;padding-left:.34em}
+
+/* menu */
+.menu{position:fixed;inset:0;z-index:40;background:var(--noite);color:#fff;padding:calc(env(safe-area-inset-top) + 1rem) var(--pad) 2rem;display:flex;flex-direction:column;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .55s var(--sai),visibility 0s .55s}
+.menu.aberto{clip-path:inset(0);visibility:visible;transition:clip-path .65s var(--sai)}
+.menu .fechar{align-self:flex-start;background:none;border:0;color:#fff;font:400 .95rem var(--sans);min-height:2.75rem;cursor:pointer}
+.menu nav{margin:auto 0;display:grid;gap:.1rem}
+.menu nav a{font-family:var(--serif);font-size:clamp(2.4rem,8vh,5rem);line-height:1.08;width:max-content;transition:color .2s,transform .35s var(--sai)}
+.menu nav a:hover{color:var(--blush);transform:translateX(.6rem)}
+.menu p{color:#aab0c0;font-size:.95rem}
+
+/* abertura */
+.abre{position:relative;height:100svh;min-height:38rem;background:var(--noite);color:#fff;overflow:hidden;isolation:isolate}
+.abre .foto{position:absolute;inset:0;z-index:-2}
+.abre .foto img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.abre::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,var(--noite) 2%,rgb(10 13 22/.78) 24%,transparent 52%),linear-gradient(to bottom,rgb(10 13 22/.7),transparent 18%)}
+.abre .texto{position:absolute;inset:auto var(--pad) calc(env(safe-area-inset-bottom) + 1.6rem)}
+.abre h1{font-size:clamp(3.4rem,15.5vw,6rem);line-height:.88}
+.abre h1 span{display:block;overflow:hidden;padding-bottom:.09em;margin-bottom:-.09em}
+.abre h1 i{display:block;font-style:normal;animation:sobe 1.1s var(--sai) both}
+.abre h1 span+span i{animation-delay:.11s}
+@keyframes sobe{from{transform:translateY(105%)}}
+.abre .linha{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:.9rem 2rem;margin-top:1.4rem;padding-top:1.1rem;border-top:1px solid rgb(255 255 255/.28);font-size:.95rem;color:#e4e5ec}
+.nota b{font-family:var(--serif);font-weight:400;font-size:1.7rem;margin-right:.35rem;color:#fff}
+.previa{position:absolute;z-index:2;top:4.6rem;left:50%;translate:-50% 0;font-size:.72rem;white-space:nowrap;color:#c9ccd8;border:1px solid rgb(255 255 255/.2);border-radius:2rem;padding:.12rem .8rem;background:rgb(10 13 22/.55)}
+@media (min-width:860px){
+  .abre .foto{left:auto;right:7vw;width:min(66.7svh,56vw);-webkit-mask-image:linear-gradient(to right,transparent,#000 22%,#000 80%,transparent);mask-image:linear-gradient(to right,transparent,#000 22%,#000 80%,transparent)}
+  .abre .foto img{object-position:50% 0}
+  .abre h1{font-size:clamp(5rem,11.2vw,11.5rem)}
+  .abre::after{background:linear-gradient(to top,var(--noite) 0,rgb(10 13 22/.6) 26%,transparent 55%)}
+}
+
+/* o espaço: foto que se abre */
+.espaco{position:relative;height:250vh;background:var(--blush-claro)}
+.espaco .palco{position:sticky;top:0;height:100svh;overflow:hidden}
+.espaco h2{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:13svh var(--pad) 7svh;font-size:clamp(3.2rem,11vw,10rem);color:var(--tinta)}
+.espaco h2 span:last-child{align-self:flex-end}
+.janela{position:absolute;inset:0;clip-path:inset(var(--cy,27%) var(--cx,24%))}
+.janela img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(var(--z,1.18))}
+.fala{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(env(safe-area-inset-bottom) + 1.4rem);max-width:31rem;background:var(--noite);color:#fff;padding:1.4rem 1.5rem;opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0))*1.5rem))}
+.fala q{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.85rem);line-height:1.22;display:block}
+.fala small{display:block;margin-top:.8rem;color:#b9bdcc;font-size:.85rem}
+
+/* capítulos */
+.cap{position:relative;padding:clamp(5rem,12vw,11rem) var(--pad);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(.7rem,1.6vw,1.6rem)}
+.cap h2{font-size:clamp(4.6rem,21vw,17rem);line-height:.78;position:relative;z-index:2;pointer-events:none;translate:var(--dx,0) 0}
+figure{position:relative}
+figure .corte{overflow:hidden;background:var(--blush)}
+figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--sai)}
+@media (hover:hover){figure:hover img{transform:scale(1.045)}}
+figcaption{font-size:.9rem;padding-top:.65rem;display:flex;justify-content:space-between;gap:1rem}
+.lado{writing-mode:vertical-rl;rotate:180deg;font-size:.85rem;letter-spacing:.06em;align-self:start;justify-self:center}
+.prosa{max-width:27rem}
+blockquote q{display:block;font-family:var(--serif);font-size:clamp(1.5rem,2.7vw,2.35rem);line-height:1.2}
+blockquote small{display:block;margin-top:.9rem;font-size:.85rem;opacity:.75}
+
+/* loiros */
+.loiros h2{grid-column:1/-1;grid-row:1;justify-self:end;margin-bottom:-.28em;color:var(--tinta)}
+.loiros .a{grid-column:1/9;grid-row:2}
+.loiros .a .corte{aspect-ratio:3/4}
+.loiros .lado{grid-column:12;grid-row:2;margin-top:6rem}
+.loiros .prosa{grid-column:2/-1;grid-row:3;margin-top:3rem}
+.loiros .b{grid-column:5/-1;grid-row:4;margin-top:3.5rem}
+.loiros .b .corte{aspect-ratio:9/14}
+
+/* morenas */
+.morenas{background:var(--noite);color:#f4f2f4}
+.morenas h2{grid-column:1/-1;grid-row:1;margin-bottom:-.28em;color:var(--blush)}
+.morenas .a{grid-column:3/-1;grid-row:2}
+.morenas .a .corte{aspect-ratio:2/3}
+.morenas .lado{grid-column:1;grid-row:2;margin-top:6rem}
+.morenas blockquote{grid-column:1/-1;grid-row:3;margin-top:3.5rem}
+.morenas .b{grid-column:1/9;grid-row:4;margin-top:3.5rem}
+.morenas .b .corte{aspect-ratio:3/4}
+
+/* cachos */
+.cachos{background:var(--blush);justify-items:stretch}
+.cachos h2{grid-column:1/-1;grid-row:1;text-align:center;margin-bottom:-.3em}
+.cachos .a{grid-column:2/12;grid-row:2}
+.cachos .a .corte{aspect-ratio:3/4;border-radius:50vw 50vw 0 0}
+.cachos .prosa{grid-column:1/-1;grid-row:3;margin:2.5rem auto 0;text-align:center}
+
+@media (min-width:860px){
+  .loiros .a{grid-column:1/7;grid-row:2/5}
+  .loiros h2{margin-bottom:-.34em}
+  .loiros .lado{grid-column:12;grid-row:2}
+  .loiros .prosa{grid-column:8/12;grid-row:2;align-self:start;margin-top:8vw}
+  .loiros .b{grid-column:8/11;grid-row:3;margin-top:5rem}
+  .morenas .a{grid-column:7/13;grid-row:2/5}
+  .morenas .lado{grid-column:6;grid-row:3;align-self:end}
+  .morenas blockquote{grid-column:1/6;grid-row:2;margin-top:9vw;padding-right:2vw}
+  .morenas .b{grid-column:2/5;grid-row:3;margin-top:5rem}
+  .cachos h2{font-size:clamp(10rem,29vw,28rem);margin-bottom:-.5em;z-index:0;color:var(--papel)}
+  .cachos .a{grid-column:5/9;z-index:1}
+  .cachos .prosa{grid-column:9/13;grid-row:2;align-self:end;text-align:left;margin:0}
+}
+
+/* penteados: trilho */
+.penteados{background:var(--folha);color:var(--folha-texto);padding:clamp(5rem,11vw,10rem) 0 clamp(4rem,8vw,7rem)}
+.penteados header{padding:0 var(--pad);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:1.5rem}
+.penteados h2{font-size:clamp(3.9rem,17vw,14rem);color:#fff}
+.penteados header p{max-width:22rem}
+.trilho{display:flex;gap:clamp(.8rem,2vw,2rem);overflow-x:auto;scroll-snap-type:x mandatory;padding:3rem var(--pad) 1rem;scroll-padding-inline:var(--pad);scrollbar-width:thin;scrollbar-color:#6f8a70 transparent}
+.trilho figure{flex:0 0 min(80vw,30rem);scroll-snap-align:start}
+.trilho .corte{aspect-ratio:3/4}
+@media (min-width:860px){.trilho{overflow:visible;justify-content:center}.trilho figure{flex:0 1 34rem}.trilho figure+figure{margin-top:7rem}}
+
+/* frase */
+.frase{background:var(--noite-2);color:#fff;padding:clamp(6rem,15vw,13rem) var(--pad)}
+.frase q{display:block;font-family:var(--serif);font-size:clamp(2.7rem,8.4vw,8rem);line-height:.98;letter-spacing:-.025em;max-width:13.5ch;text-wrap:balance}
+.frase q em{font-style:normal;color:var(--blush)}
+.frase small{display:block;margin-top:2rem;color:#aeb4c6}
+
+/* avaliações */
+.aval{padding:clamp(5rem,11vw,10rem) var(--pad);display:grid;gap:3.5rem}
+.aval .num{font-family:var(--serif);font-size:clamp(9rem,28vw,22rem);line-height:.74;letter-spacing:-.04em}
+.aval .sub{margin-top:1.6rem;max-width:20rem}
+.aval ul{list-style:none}
+.aval li{padding:2rem 0;border-top:1px solid rgb(25 26 34/.2)}
+.aval li:last-child{border-bottom:1px solid rgb(25 26 34/.2)}
+.aval li p{font-family:var(--serif);font-size:clamp(1.3rem,2.1vw,1.75rem);line-height:1.28}
+.aval li small{display:block;margin-top:.7rem;font-size:.85rem;color:#5b5c68}
+@media (min-width:860px){.aval{grid-template-columns:5fr 6fr;column-gap:7vw}.aval .lead{position:sticky;top:7rem;align-self:start}}
+
+/* visita */
+.visita{background:var(--blush);padding:clamp(5rem,11vw,10rem) var(--pad) 4rem;display:grid;gap:3.5rem}
+.visita h2{font-size:clamp(3.6rem,11vw,9rem);grid-column:1/-1}
+.visita address{font-style:normal;font-size:1.3rem;line-height:1.55}
+.botoes{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.botao{display:inline-flex;align-items:center;min-height:3.4rem;padding:0 1.6rem;border:1px solid var(--tinta);border-radius:3rem;font-weight:400;transition:background-color .2s,color .2s,transform .16s var(--sai)}
+.botao.cheio{background:var(--tinta);color:#fff}
+.botao:hover{background:var(--noite);color:#fff}
+.botao:active{transform:scale(.97)}
+.horas{list-style:none}
+.horas li{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid rgb(25 26 34/.28)}
+.horas li.hoje{font-weight:500}
+.horas li.hoje span:first-child::after{content:" · hoje"}
+@media (min-width:860px){.visita{grid-template-columns:5fr 6fr;column-gap:7vw}}
+footer{background:var(--noite);color:#aeb4c6;padding:4rem var(--pad) calc(env(safe-area-inset-bottom) + 6rem);font-size:.85rem;overflow:hidden}
+footer .grande{font-family:var(--serif);color:#fff;font-size:clamp(2.6rem,9.6vw,10rem);line-height:.9;letter-spacing:-.025em;margin-bottom:2.5rem}
+footer p{max-width:46rem}
+
+.zap{position:fixed;z-index:25;right:1rem;bottom:calc(env(safe-area-inset-bottom) + 1rem);background:var(--papel);color:var(--tinta);border-radius:3rem;padding:.85rem 1.35rem;font-weight:400;font-size:.95rem;box-shadow:0 8px 30px rgb(10 13 22/.28);translate:0 200%;transition:translate .5s var(--sai)}
+.zap.ver{translate:0 0}
+
+.js .revela .corte{clip-path:inset(100% 0 0 0);transition:clip-path 1.15s var(--sai)}
+.js .revela.vista .corte{clip-path:inset(0)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .espaco{height:auto}.espaco .palco{position:relative}
+  .janela{clip-path:none}.janela img{transform:none}.espaco h2{display:none}.fala{opacity:1;transform:none}
+  .js .revela .corte{clip-path:none}
+}
+</style>
+</head>
+<body>
+
+<header class="barra" id="barra">
+  <button type="button" id="abrir" aria-expanded="false" aria-controls="menu"><span class="tracos" aria-hidden="true"></span>menu</button>
+  <a class="marca" href="#topo">Zeneide Hilário</a>
+  <a class="agendar" data-zap href="https://wa.me/5541991540907">agendar</a>
+</header>
+
+<div class="menu" id="menu">
+  <button type="button" class="fechar" id="fechar">fechar</button>
+  <nav aria-label="Seções">
+    <a href="#espaco">o studio</a>
+    <a href="#loiros">loiros</a>
+    <a href="#morenas">morenas</a>
+    <a href="#cachos">cachos</a>
+    <a href="#penteados">penteados</a>
+    <a href="#avaliacoes">avaliações</a>
+    <a href="#visita">horários e endereço</a>
+  </nav>
+  <p>(41) 99154-0907 · Alto Boqueirão, Curitiba</p>
+</div>
+
+<main id="topo">
+  <section class="abre" aria-label="Abertura">
+    <p class="previa">prévia não oficial · proposta de site</p>
+    <div class="foto"><img src="img/retrato.webp" width="1024" height="1536" alt="Retrato de profissional do studio, de camisa branca e braços cruzados" fetchpriority="high"></div>
+    <div class="texto">
+      <h1><span><i>do jeito que</i></span><span><i>você pediu.</i></span></h1>
+      <div class="linha">
+        <p>Estúdio de embelezamento unissex no Alto Boqueirão, Curitiba</p>
+        <p class="nota"><b>5,0</b> no Google, em 157 avaliações</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="espaco" id="espaco">
+    <div class="palco">
+      <h2><span>entre,</span><span>fique à vontade</span></h2>
+      <div class="janela"><img src="img/salao.webp" width="1350" height="1800" alt="Recepção do studio, com parede rosada em ondas, o logotipo Zeneide Hilário, orquídeas e prateleiras de produtos"></div>
+      <blockquote class="fala"><q>Atendimento exclusivo e super acolhedor, ambiente tranquilo.</q><small>Trecho adaptado de uma avaliação no Google</small></blockquote>
+    </div>
+  </section>
+
+  <section class="cap loiros" id="loiros">
+    <h2 data-desliza="-1">loiros</h2>
+    <figure class="a revela"><div class="corte"><img src="img/loiro.webp" width="1100" height="1467" loading="lazy" alt="Cabelo loiro longo e alinhado, visto de costas, diante da parede verde com o nome do studio"></div><figcaption><span>loiro iluminado, liso alinhado</span></figcaption></figure>
+    <p class="lado">mechas e iluminados</p>
+    <p class="prosa">Raiz suave, comprimento claro e fio com brilho. Cada foto desta página é um trabalho publicado no perfil do studio.</p>
+    <figure class="b revela"><div class="corte"><img src="img/liso.webp" width="900" height="1601" loading="lazy" alt="Cabelo muito longo e liso em tom mel, visto de costas"></div><figcaption><span>mel, bem longo</span></figcaption></figure>
+  </section>
+
+  <section class="cap morenas" id="morenas">
+    <h2 data-desliza="1">morenas</h2>
+    <figure class="a revela"><div class="corte"><img src="img/morena.webp" width="1000" height="1519" loading="lazy" alt="Cabelo castanho longo com ondas nas pontas, dentro do salão"></div><figcaption><span>castanho com ondas nas pontas</span></figcaption></figure>
+    <p class="lado">cor e movimento</p>
+    <blockquote><q>Ficou lindo meu cabelo, fez do jeito que eu solicitei. Um cabelo morena iluminado de forma discreta.</q><small>Avaliação no Google</small></blockquote>
+    <figure class="b revela"><div class="corte"><img src="img/camadas.webp" width="1100" height="1467" loading="lazy" alt="Cabelo escuro longo em camadas, diante da parede verde do studio"></div><figcaption><span>camadas longas escovadas</span></figcaption></figure>
+  </section>
+
+  <section class="cap cachos" id="cachos">
+    <h2>cachos</h2>
+    <figure class="a revela"><div class="corte"><img src="img/cachos.webp" width="1100" height="1467" loading="lazy" alt="Cabelo cacheado curto, com cachos definidos, visto de lado"></div></figure>
+    <p class="prosa">Curto, redondo e com cada cacho no lugar.</p>
+  </section>
+
+  <section class="penteados" id="penteados">
+    <header>
+      <h2>penteados</h2>
+      <p>Para noiva, formatura ou aquela noite em que a foto vai ficar.</p>
+    </header>
+    <div class="trilho">
+      <figure class="revela"><div class="corte"><img src="img/penteado.webp" width="1100" height="1467" loading="lazy" alt="Penteado semipreso em cabelo preto, com trança, ondas e arranjo de pedras claras"></div><figcaption><span>semipreso com trança e arranjo</span></figcaption></figure>
+      <figure class="revela"><div class="corte"><img src="img/ondas.webp" width="960" height="1280" loading="lazy" alt="Rabo de cavalo alto com topete e ondas longas"></div><figcaption><span>rabo alto com ondas</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="frase">
+    <blockquote><q>A gente vai lá só pra cortar o cabelo e sai com <em>CPF novo.</em></q><small>Avaliação no Google</small></blockquote>
+  </section>
+
+  <section class="aval" id="avaliacoes">
+    <div class="lead">
+      <p class="num">5,0</p>
+      <p class="sub">157 avaliações no perfil do studio no Google, consultado em 3 de dezembro de 2026.</p>
+    </div>
+    <ul>
+      <li><p>“Fui pela primeira vez no salão pintar meu cabelo, e ameeei!”</p><small>Avaliação no Google</small></li>
+      <li><p>“Excelentes profissionais e usam produtos Olenka entregando resultados incríveis.”</p><small>Avaliação no Google</small></li>
+      <li><p>“Ela conseguiu encaixar na minha disponibilidade e isso foi um dos motivos que fez eu querer ir conhecer o salão.”</p><small>Avaliação no Google</small></li>
+      <li><p>“Qualquer procedimento que for realizado é de ótima qualidade, pessoal super atencioso e profissional.”</p><small>Avaliação no Google</small></li>
+    </ul>
+  </section>
+
+  <section class="visita" id="visita">
+    <h2>marque seu horário</h2>
+    <div>
+      <address>R. Expedicionário Eliseu José Hipólito, 535, sobrado B<br>Alto Boqueirão, Curitiba, PR<br>(41) 99154-0907</address>
+      <div class="botoes">
+        <a class="botao cheio" data-zap href="https://wa.me/5541991540907">Chamar no WhatsApp</a>
+        <a class="botao" href="https://www.google.com/maps/search/?api=1&query=Studio+Zeneide+Hilario+Curitiba" target="_blank" rel="noopener">Como chegar</a>
+      </div>
+    </div>
+    <ul class="horas" aria-label="Horário de funcionamento">
+      <li data-d="1"><span>segunda</span><span>fechado</span></li>
+      <li data-d="2"><span>terça</span><span>13h às 19h</span></li>
+      <li data-d="3"><span>quarta</span><span>9h às 19h</span></li>
+      <li data-d="4"><span>quinta</span><span>9h às 19h</span></li>
+      <li data-d="5"><span>sexta</span><span>9h às 19h</span></li>
+      <li data-d="6"><span>sábado</span><span>9h às 18h</span></li>
+      <li data-d="0"><span>domingo</span><span>fechado</span></li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p class="grande">zeneide hilário</p>
+  <p>Prévia não oficial, criada como proposta de site para o Studio Zeneide Hilario. Fotos, avaliações, endereço e horários vêm do perfil público do studio no Google, consultado em 03/12/2026. Frases de apresentação e nomes dos trabalhos são sugestões a confirmar com o studio. Retiramos a página do ar a pedido.</p>
+</footer>
+
+<a class="zap" id="zap" data-zap href="https://wa.me/5541991540907">agendar pelo WhatsApp</a>
+
+<script>
+(function(){
+  var d=document, raiz=d.documentElement;
+  raiz.classList.add('js');
+  var calmo=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var msg='?text='+encodeURIComponent('Oi! Vi o site e quero marcar um horário.');
+  d.querySelectorAll('[data-zap]').forEach(function(a){a.href+=msg;a.target='_blank';a.rel='noopener'});
+
+  var menu=d.getElementById('menu'), abrir=d.getElementById('abrir'), fechar=d.getElementById('fechar');
+  function ver(s){menu.classList.toggle('aberto',s);abrir.setAttribute('aria-expanded',s);d.body.style.overflow=s?'hidden':'';if(s)setTimeout(function(){fechar.focus()},60);else abrir.focus({preventScroll:true})}
+  abrir.onclick=function(){ver(true)};
+  fechar.onclick=function(){ver(false)};
+  menu.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){ver(false)})});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&menu.classList.contains('aberto'))ver(false)});
+
+  var hoje=d.querySelector('.horas li[data-d="'+new Date().getDay()+'"]');
+  if(hoje)hoje.classList.add('hoje');
+
+  var olho=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('vista');olho.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+  d.querySelectorAll('.revela').forEach(function(f){olho.observe(f)});
+
+  var barra=d.getElementById('barra'), zap=d.getElementById('zap'), esp=d.getElementById('espaco'), janela=esp.querySelector('.palco');
+  var titulos=[].slice.call(d.querySelectorAll('[data-desliza]')), visita=d.getElementById('visita'), pend=false;
+  function lim(v){return Math.max(0,Math.min(1,v))}
+  function quadro(){
+    pend=false;
+    var h=innerHeight;
+    barra.classList.toggle('solida',scrollY>h*.6);
+    zap.classList.toggle('ver',scrollY>h*.8&&visita.getBoundingClientRect().top>h*.6);
+    var prev=d.querySelector('.previa'); prev.style.opacity=scrollY>40?0:1;
+    if(calmo)return;
+    var r=esp.getBoundingClientRect();
+    var p=lim(-r.top/(r.height-h));
+    var a=lim(p/.62), s=a*a*(3-2*a);
+    var largo=innerWidth>=860;
+    janela.style.setProperty('--cy',((largo?20:27)*(1-s))+'%');
+    janela.style.setProperty('--cx',((largo?36:22)*(1-s))+'%');
+    janela.style.setProperty('--z',1.18-.18*s);
+    janela.style.setProperty('--o',lim((p-.64)/.14));
+    titulos.forEach(function(t){
+      var b=t.getBoundingClientRect(), q=lim((h-b.top)/(h+b.height));
+      t.style.setProperty('--dx',((.5-q)*(largo?7:4)*Number(t.dataset.desliza))+'vw');
+    });
+  }
+  function pedir(){if(!pend){pend=true;requestAnimationFrame(quadro)}}
+  addEventListener('scroll',pedir,{passive:true});
+  addEventListener('resize',pedir);
+  quadro();
+})();
+</script>
+</body>
+</html>
