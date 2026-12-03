@@ -42,7 +42,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:.9;letter-spacing:
 .menu.aberto{clip-path:inset(0);visibility:visible;transition:clip-path .65s var(--sai)}
 .menu .fechar{align-self:flex-start;background:none;border:0;color:#fff;font:400 .95rem var(--sans);min-height:2.75rem;cursor:pointer}
 .menu nav{margin:auto 0;display:grid;gap:.1rem}
-.menu nav a{font-family:var(--serif);font-size:clamp(2.4rem,8vh,5rem);line-height:1.08;width:max-content;transition:color .2s,transform .35s var(--sai)}
+.menu nav a{font-family:var(--serif);font-size:clamp(2.3rem,min(8vh,11vw),5rem);line-height:1.08;width:max-content;transition:color .2s,transform .35s var(--sai)}
 .menu nav a:hover{color:var(--blush);transform:translateX(.6rem)}
 .menu p{color:#aab0c0;font-size:.95rem}
 
@@ -70,10 +70,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:.9;letter-spacing:
 /* o espaço: foto que se abre */
 .espaco{position:relative;height:250vh;background:var(--blush-claro)}
 .espaco .palco{position:sticky;top:0;height:100svh;overflow:hidden}
-.espaco h2{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:13svh var(--pad) 7svh;font-size:clamp(3.2rem,11vw,10rem);color:var(--tinta)}
+.espaco h2{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:13svh var(--pad) 7svh;font-size:clamp(3.2rem,11vw,10rem);color:var(--tinta)}
 .espaco h2 span:last-child{align-self:flex-end}
 .janela{position:absolute;inset:0;clip-path:inset(var(--cy,27%) var(--cx,24%))}
-.janela img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;transform:scale(var(--z,1.18))}
+.janela img{width:100%;height:100%;object-fit:cover;object-position:30% 40%;transform:translateX(var(--tx,0)) scale(var(--z,1.18))}
 .fala{position:absolute;left:var(--pad);right:var(--pad);bottom:calc(env(safe-area-inset-bottom) + 1.4rem);max-width:31rem;background:var(--noite);color:#fff;padding:1.4rem 1.5rem;opacity:var(--o,0);transform:translateY(calc((1 - var(--o,0))*1.5rem))}
 .fala q{font-family:var(--serif);font-size:clamp(1.35rem,2.4vw,1.85rem);line-height:1.22;display:block}
 .fala small{display:block;margin-top:.8rem;color:#b9bdcc;font-size:.85rem}
@@ -102,7 +102,7 @@ blockquote small{display:block;margin-top:.9rem;font-size:.85rem;opacity:.75}
 
 /* morenas */
 .morenas{background:var(--noite);color:#f4f2f4}
-.morenas h2{grid-column:1/-1;grid-row:1;margin-bottom:-.28em;color:var(--blush)}
+.morenas h2{grid-column:1/-1;grid-row:1;margin-bottom:-.16em;color:var(--blush)}
 .morenas .a{grid-column:3/-1;grid-row:2}
 .morenas .a .corte{aspect-ratio:2/3}
 .morenas .lado{grid-column:1;grid-row:2;margin-top:6rem}
@@ -123,6 +123,7 @@ blockquote small{display:block;margin-top:.9rem;font-size:.85rem;opacity:.75}
   .loiros .lado{grid-column:12;grid-row:2}
   .loiros .prosa{grid-column:8/12;grid-row:2;align-self:start;margin-top:8vw}
   .loiros .b{grid-column:8/11;grid-row:3;margin-top:5rem}
+  .morenas h2{margin-bottom:-.28em}
   .morenas .a{grid-column:7/13;grid-row:2/5}
   .morenas .lado{grid-column:6;grid-row:3;align-self:end}
   .morenas blockquote{grid-column:1/6;grid-row:2;margin-top:9vw;padding-right:2vw}
@@ -151,7 +152,7 @@ blockquote small{display:block;margin-top:.9rem;font-size:.85rem;opacity:.75}
 /* avaliações */
 .aval{padding:clamp(5rem,11vw,10rem) var(--pad);display:grid;gap:3.5rem}
 .aval .num{font-family:var(--serif);font-size:clamp(9rem,28vw,22rem);line-height:.74;letter-spacing:-.04em}
-.aval .sub{margin-top:1.6rem;max-width:20rem}
+.aval .sub{margin-top:3.4rem;max-width:20rem}
 .aval ul{list-style:none}
 .aval li{padding:2rem 0;border-top:1px solid rgb(25 26 34/.2)}
 .aval li:last-child{border-bottom:1px solid rgb(25 26 34/.2)}
@@ -187,7 +188,7 @@ footer p{max-width:46rem}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .espaco{height:auto}.espaco .palco{position:relative}
-  .janela{clip-path:none}.janela img{transform:none}.espaco h2{display:none}.fala{opacity:1;transform:none}
+  .janela{clip-path:none}.janela img{transform:none!important}.espaco h2{display:none}.fala{opacity:1;transform:none}
   .js .revela .corte{clip-path:none}
 }
 </style>
@@ -209,7 +210,7 @@ footer p{max-width:46rem}
     <a href="#cachos">cachos</a>
     <a href="#penteados">penteados</a>
     <a href="#avaliacoes">avaliações</a>
-    <a href="#visita">horários e endereço</a>
+    <a href="#visita">visite</a>
   </nav>
   <p>(41) 99154-0907 · Alto Boqueirão, Curitiba</p>
 </div>
@@ -348,7 +349,8 @@ footer p{max-width:46rem}
     var p=lim(-r.top/(r.height-h));
     var a=lim(p/.62), s=a*a*(3-2*a);
     var largo=innerWidth>=860;
-    janela.style.setProperty('--cy',((largo?20:27)*(1-s))+'%');
+    janela.style.setProperty('--tx',((largo?19:16)*(1-s))+'%');
+    janela.style.setProperty('--cy',((largo?26:27)*(1-s))+'%');
     janela.style.setProperty('--cx',((largo?36:22)*(1-s))+'%');
     janela.style.setProperty('--z',1.18-.18*s);
     janela.style.setProperty('--o',lim((p-.64)/.14));
