@@ -123,7 +123,7 @@ table{width:100%;border-collapse:collapse}
 td{padding:16px 0;border-bottom:1px solid #c98f86}td:last-child{text-align:right;font:800 24px var(--disp)}
 .cols p{max-width:42ch;margin-bottom:26px}
 footer{padding:60px var(--pad) 120px}
-footer .big{font-size:17.6vw;white-space:nowrap;line-height:1;text-align:center;color:var(--red)}
+footer .big{font-size:13.4vw;white-space:nowrap;line-height:1;text-align:center;color:var(--red)}
 footer p{font-size:14px;color:#cfaea9;margin-top:30px}
 
 .js .rv{clip-path:inset(16% 8% 16% 8%);transition:clip-path 1s var(--out)}
@@ -245,7 +245,7 @@ if(matchMedia('(hover:hover) and (min-width:861px)').matches)$$('.row').forEach(
 addEventListener('scroll',()=>fl.classList.remove('on'),{passive:true});
 const chat=$('#chat'),log=$('.log'),opts=$('.opts');let timer,last;
 function say(t,me){const d=document.createElement('div');d.className='msg'+(me?' me':'');d.textContent=t;log.append(d);log.scrollTop=log.scrollHeight}
-function ask(list){opts.innerHTML='';list.forEach(([t,fn])=>{const b=document.createElement('button');b.className='btn line';b.textContent=t;b.onclick=()=>{say(t,true);opts.innerHTML='';timer=setTimeout(fn,500)};opts.append(b)})}
+function ask(list){opts.innerHTML='';list.forEach(([t,fn])=>{const b=document.createElement('button');b.className='btn line';b.textContent=t;b.onclick=()=>{say(t,true);opts.innerHTML='';timer=setTimeout(fn,500)};opts.append(b)});log.scrollTop=log.scrollHeight}
 function start(svc){clearTimeout(timer);log.innerHTML='';say('Oi! Aqui é o atendimento automático do Studio Malvê. A Lia está atendendo agora.');if(svc){say(svc,true);day(svc)}else{say('Qual serviço você quer?');ask(['Corte','Coloração','Escova','Penteado','Manicure'].map(s=>[s,()=>day(s)]))}}
 function day(s){say('Ótimo, '+s.toLowerCase()+'. Qual dia fica melhor?');ask(['Terça','Quinta','Sábado'].map(d=>[d,()=>period(s,d)]))}
 function period(s,d){say('E o período?');ask(['Manhã','Tarde'].map(p=>[p,()=>{say('Anotado: '+s.toLowerCase()+', '+d.toLowerCase()+', '+p.toLowerCase()+'. A Lia confirma o horário assim que terminar o atendimento.');ask([['Recomeçar',()=>start()]])}]))}
